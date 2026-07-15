@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-section">
+  <div class="section-header">
+    <h1>Simplified Digital Twin</h1>
+    <p>Explore the simulated process funnel and current system state for the default configuration.</p>
+  </div>
+
+  <div class="chart-panel">{{ chart | safe }}</div>
+
+  <div class="grid metrics-grid">
+    <div class="metric-card"><strong>Simulated Status</strong><span>{{ result.status }}</span></div>
+    <div class="metric-card"><strong>GreenOps Score</strong><span>{{ result.score | round(0) }}/100</span></div>
+  </div>
+</section>
+{% endblock %}

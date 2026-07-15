@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-section">
+  <div class="section-header">
+    <h1>Executive Dashboard</h1>
+    <p>Simulated KPI summary for the GreenOps AI system using default baseline parameters.</p>
+  </div>
+
+  <div class="grid metrics-grid">
+    <div class="metric-card"><strong>Waste Input</strong><span>{{ result.waste_tpd | round(0) }} TPD</span></div>
+    <div class="metric-card"><strong>Syngas Index</strong><span>{{ result.syngas_index | round(1) }}</span></div>
+    <div class="metric-card"><strong>Energy Potential</strong><span>{{ result.energy_mwh_day | round(1) }} MWh/day</span></div>
+    <div class="metric-card"><strong>GreenOps Score</strong><span>{{ result.score | round(0) }}/100</span></div>
+    <div class="metric-card"><strong>System Health</strong><span>{{ result.status }}</span></div>
+  </div>
+
+  <div class="chart-panel">{{ chart | safe }}</div>
+
+  <div class="recommendations">
+    <h2>Top recommendations</h2>
+    <ul>
+      {% for item in result.recommendations %}
+      <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

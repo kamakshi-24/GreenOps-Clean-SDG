@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-section">
+  <div class="section-header">
+    <h1>Scenario Comparison Lab</h1>
+    <p>Compare two configurations side by side and see which simulation is preferred.</p>
+  </div>
+
+  <form method="post" class="form-grid scenario-grid">
+    <fieldset>
+      <legend>Scenario A</legend>
+      <label>Plastic waste input (TPD)
+        <input name="a_waste_tpd" type="number" min="1" max="200" step="1" value="{{ form_a.waste_tpd }}" />
+      </label>
+      <label>Feedstock quality (%)
+        <input name="a_plastic_quality" type="number" min="20" max="100" step="1" value="{{ form_a.plastic_quality }}" />
+      </label>
+      <label>Reactor temperature (°C)
+        <input name="a_temperature" type="number" min="650" max="1200" step="1" value="{{ form_a.temperature }}" />
+      </label>
+    </fieldset>
+    <fieldset>
+      <legend>Scenario B</legend>
+      <label>Plastic waste input (TPD)
+        <input name="b_waste_tpd" type="number" min="1" max="200" step="1" value="{{ form_b.waste_tpd }}" />
+      </label>
+      <label>Feedstock quality (%)
+        <input name="b_plastic_quality" type="number" min="20" max="100" step="1" value="{{ form_b.plastic_quality }}" />
+      </label>
+      <label>Reactor temperature (°C)
+        <input name="b_temperature" type="number" min="650" max="1200" step="1" value="{{ form_b.temperature }}" />
+      </label>
+    </fieldset>
+    <fieldset>
+      <legend>Shared controls</legend>
+      <label>Steam-to-feed ratio
+        <input name="a_steam_ratio" type="number" min="0.1" max="2.0" step="0.01" value="{{ form_a.steam_ratio }}" />
+      </label>
+      <label>Oxygen-to-feed ratio
+        <input name="a_oxygen_ratio" type="number" min="0.10" max="0.80" step="0.01" value="{{ form_a.oxygen_ratio }}" />
+      </label>
+      <label>Renewable electricity share (%)
+        <input name="a_renewable_share" type="number" min="0" max="100" step="1" value="{{ form_a.renewable_share }}" />
+      </label>
+    </fieldset>
+    <fieldset>
+      <legend>Shared controls</legend>
+      <label>Steam-to-feed ratio
+        <input name="b_steam_ratio" type="number" min="0.1" max="2.0" step="0.01" value="{{ form_b.steam_ratio }}" />
+      </label>
+      <label>Oxygen-to-feed ratio
+        <input name="b_oxygen_ratio" type="number" min="0.10" max="0.80" step="0.01" value="{{ form_b.oxygen_ratio }}" />
+      </label>
+      <label>Renewable electricity share (%)
+        <input name="b_renewable_share" type="number" min="0" max="100" step="1" value="{{ form_b.renewable_share }}" />
+      </label>
+    </fieldset>
+    <div class="form-actions">
+      <button class="button button-primary" type="submit">Compare scenarios</button>
+    </div>
+  </form>
+
+  {% if comparison %}
+  <div class="comparison-table">
+    <h2>Comparison Results</h2>
+    <table>
+      <thead>
+        <tr><th>Metric</th><th>Scenario A</th><th>Scenario B</th></tr>
+      </thead>
+      <tbody>
+        {% for label, a_val, b_val in comparison.metrics %}
+        <tr>
+          <td>{{ label }}</td>
+          <td>{{ a_val | round(1) }}</td>
+          <td>{{ b_val | round(1) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p class="winner">Preferred configuration: <strong>Scenario {{ comparison.winner }}</strong></p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

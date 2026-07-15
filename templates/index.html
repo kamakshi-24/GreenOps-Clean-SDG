@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero hero-large">
+  <div class="hero-copy">
+    <p class="eyebrow">Sustainable waste-to-energy intelligence</p>
+    <h1>GreenOps AI is your climate-aware digital twin for plastic valorization.</h1>
+    <p>We combine transparent process simulation, scenario comparison, and sustainability guidance to help decision makers explore cleaner plastic gasification pathways aligned with SDG 13.</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="{{ url_for('dashboard') }}">Explore the dashboard</a>
+      <a class="button" href="{{ url_for('simulator') }}">Try the simulator</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <img src="{{ url_for('static', filename='illustration-1.svg') }}" alt="GreenOps sustainability dashboard" />
+  </div>
+</section>
+
+<section class="grid feature-grid">
+  <article class="feature-card">
+    <img src="{{ url_for('static', filename='illustration-2.svg') }}" alt="Process optimization illustration" />
+    <h2>What we do</h2>
+    <p>We simulate plastic gasification processes with a transparent model and provide actionable, explainable guidance on energy, syngas quality, and climate impact.</p>
+  </article>
+  <article class="feature-card">
+    <img src="{{ url_for('static', filename='illustration-3.svg') }}" alt="Scenario comparison illustration" />
+    <h2>How we help</h2>
+    <p>GreenOps AI helps you compare scenarios, identify robust operating regions, and translate engineering-inspired insights into more sustainable design choices.</p>
+  </article>
+  <article class="feature-card">
+    <img src="{{ url_for('static', filename='logo.svg') }}" alt="SDG climate action icon" />
+    <h2>SDG 13 contribution</h2>
+    <p>By focusing on climate-aware decision support, GreenOps AI illustrates how digital solutions can accelerate climate action in waste-to-energy systems.</p>
+  </article>
+</section>
+
+<section class="about-grid">
+  <div class="about-copy">
+    <h2>Meet GreenOps AI</h2>
+    <p>GreenOps AI is an academic project designed to demonstrate how digital twins, AI-informed surrogate models, and sustainability metrics can work together to guide lower-carbon plastic waste management.</p>
+    <ul>
+      <li><strong>Core mission:</strong> make process insights accessible and explainable.</li>
+      <li><strong>Primary impact:</strong> highlight operational tradeoffs between performance and climate metrics.</li>
+      <li><strong>SDG support:</strong> promoting cleaner energy pathways, resource efficiency, and climate action.</li>
+    </ul>
+  </div>
+  <div class="about-visual">
+    <div class="info-card">
+      <span>Interactive analytics</span>
+      <p>Use the simulator, dashboard, digital twin, and scenario lab to explore performance decisions in a safe digital environment.</p>
+    </div>
+    <div class="info-card accent-card">
+      <span>Transparent AI</span>
+      <p>The model is intentionally transparent and rule-driven, making it easy to understand why recommendations are generated.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

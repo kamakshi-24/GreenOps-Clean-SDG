@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-section about-page">
+  <div class="section-header">
+    <h1>About GreenOps AI</h1>
+    <p>Academic prototype for climate-aware plastic waste-to-energy decision support.</p>
+  </div>
+
+  <div class="content-block">
+    <h2>What it does</h2>
+    <p>GreenOps AI uses a transparent surrogate model to estimate syngas performance, energy potential, sustainability score, and operating status from process conditions.</p>
+  </div>
+
+  <div class="content-block">
+    <h2>Limitations</h2>
+    <p>This website is a demonstration only. The simulated outputs are not validated for real plant control, safety, emissions compliance, or investment decisions.</p>
+  </div>
+
+  <div class="content-block">
+    <h2>How to run locally</h2>
+    <pre>python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python webapp.py</pre>
+  </div>
+</section>
+{% endblock %}

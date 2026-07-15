@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="page-section">
+  <div class="section-header">
+    <h1>AI Process Simulator</h1>
+    <p>Adjust parameters and run a transparent model to see expected performance and recommendations.</p>
+  </div>
+
+  <form method="post" class="form-grid">
+    <label>Plastic waste input (TPD)
+      <input name="waste_tpd" type="number" min="1" max="200" step="1" value="{{ form.waste_tpd }}" />
+    </label>
+    <label>Feedstock quality (%)
+      <input name="plastic_quality" type="number" min="20" max="100" step="1" value="{{ form.plastic_quality }}" />
+    </label>
+    <label>Reactor temperature (°C)
+      <input name="temperature" type="number" min="650" max="1200" step="1" value="{{ form.temperature }}" />
+    </label>
+    <label>Steam-to-feed ratio
+      <input name="steam_ratio" type="number" min="0.1" max="2.0" step="0.01" value="{{ form.steam_ratio }}" />
+    </label>
+    <label>Oxygen-to-feed ratio
+      <input name="oxygen_ratio" type="number" min="0.10" max="0.80" step="0.01" value="{{ form.oxygen_ratio }}" />
+    </label>
+    <label>Renewable electricity share (%)
+      <input name="renewable_share" type="number" min="0" max="100" step="1" value="{{ form.renewable_share }}" />
+    </label>
+    <div class="form-actions">
+      <button class="button button-primary" type="submit">Run intelligent analysis</button>
+    </div>
+  </form>
+
+  {% if result %}
+  <div class="grid metrics-grid">
+    <div class="metric-card"><strong>Syngas Index</strong><span>{{ result.syngas_index | round(1) }}</span></div>
+    <div class="metric-card"><strong>Energy Potential</strong><span>{{ result.energy_mwh_day | round(1) }} MWh/day</span></div>
+    <div class="metric-card"><strong>GreenOps Score</strong><span>{{ result.score | round(0) }}/100</span></div>
+    <div class="metric-card"><strong>Operating State</strong><span>{{ result.status }}</span></div>
+  </div>
+
+  <div class="recommendations">
+    <h2>Explainable recommendations</h2>
+    <ul>
+      {% for item in result.recommendations %}
+      <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+    <p class="caption">The prototype uses a transparent surrogate model and rules-based engineering assumptions.</p>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
