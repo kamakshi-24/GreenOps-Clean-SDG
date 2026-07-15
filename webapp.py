@@ -413,4 +413,3 @@ elif page == "About":
     - **SDG 12:** Responsible Consumption and Production
     - **SDG 13:** Climate Action
     """)
-```
